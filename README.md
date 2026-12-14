@@ -20,8 +20,12 @@ A virtual 256 GiB stream test verifies byte totals, bounded writes and cancellat
 
 Supported paths cover selected Sony rtmd layouts with AVC/HEVC, progressive video, AUD framing and PCM audio. Embedded configuration is used where found; some files still require a donor with matching camera settings. Unsupported paths include MXF/X-OCN, AAC, interlaced AVC, POC type 1, and arbitrary damage inside a recording. Always check recovered picture and sound.
 
+## Version 0.5.1 fixes
+
+Retains verified earlier groups when recording ends inside the first frame of its final group. Handles longer Sony ILCE-7M5 PPS records and ignores false AUD-like bytes inside metadata. Reduces slice-header parsing allocations and distinguishes output preparation from writing, with a clearer disk-space error.
+
 ## Verification
 
 Synthetic AVC/HEVC tests compare decoded frame hashes, timestamps and PCM. Tests cover 10-bit 4:2:2, 50/59.94 fps, all-intra, multi-slice AVC, four mono 24-bit PCM tracks with a donor, late codec parameters, interrupted tails, errors and cancellation. UI checks cover language selection, reference fallback, contact and support controls. Camera files used for private verification are not included in this repository.
 
-Version 0.5.0 · Huy Vector
+Version 0.5.1 · Huy Vector
